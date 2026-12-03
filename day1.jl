@@ -12,7 +12,7 @@ function solve_part2(puzzle)
 end
 
 function solve(puzzle, rev)
-    ids = map(line -> parse(Int64, line), filter(line -> line != "", split(puzzle, '\n')))
+    ids = parse.(Int64, split(puzzle, '\n', keepempty=false))
     counts = Dict{Int64,Int64}()
     for id in ids
         counts[id] = get(counts, id, 0) + 1
